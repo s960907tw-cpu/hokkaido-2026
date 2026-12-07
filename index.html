@@ -186,7 +186,7 @@ label.f{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
 </style>
 <main class="view wrap ledger" id="viewLedger" hidden>
   <h2>旅費記帳</h2>
-  <p class="lead">銘銘、寶蓮、LULU、俊凱四人分帳：選誰付的、誰要分攤，自動算出誰該給誰多少。</p>
+  <p class="lead">銘銘、寶簾、LULU、俊凱四人分帳：選誰付的、誰要分攤，自動算出誰該給誰多少。</p>
   <section class="panel">
     <div class="sum">
       <div><div class="k">總支出</div><div class="v" id="sJpy">¥0</div></div>
@@ -472,7 +472,7 @@ $('#taxiBig').onclick=()=>{const c=$('#taxiCard');c.classList.toggle('big');$('#
 $('#credits').innerHTML=CREDITS.length?CREDITS.map(c=>`<li>${esc(c[0])}：<a href="${esc(c[3])}" target="_blank" rel="noopener">${esc(c[1])}</a>，${esc(c[2])}</li>`).join(''):'<li>景點目前以插圖呈現。</li>';
 
 /* ===== ledger ===== */
-const CATS=['餐飲','交通','購物','門票','住宿','其他'],PAYS=['現金','信用卡','Suica'],MEM=['銘銘','寶蓮','LULU','俊凱'];
+const CATS=['餐飲','交通','購物','門票','住宿','其他'],PAYS=['現金','信用卡','Suica'],MEM=['銘銘','寶簾','LULU','俊凱'];
 let items=[],settings={rate:0.211},db=null,uid=null,col=null,setRef=null;
 let fCat='餐飲',fPay='現金',fPayer=LS.get('lastPayer',MEM[0]),fShare=MEM.slice();
 const chipHtml=(arr,sel)=>arr.map(x=>`<button type="button" class="chip" aria-pressed="${Array.isArray(sel)?sel.includes(x):x===sel}" data-v="${x}">${x}</button>`).join('');
@@ -488,6 +488,7 @@ $('#fDay').value=tripDay()||'1210';
 const yen=n=>(n<0?'-¥':'¥')+Math.abs(Math.round(n)).toLocaleString('zh-TW');
 const ntd=n=>'NT$'+Math.round(n).toLocaleString('zh-TW');
 const dayLabel=id=>{const d=DAYS.find(x=>x.id===id);return d?`${d.m}/${d.d}（${d.wd}）`:'出發前／其他'};
+const norm=x=>{const f=v=>v==='寶'+'蓮'?'寶簾':v;return Object.assign({},x,{payer:f(x.payer),shares:Array.isArray(x.shares)?x.shares.map(f):x.shares})};
 const sharesOf=x=>Array.isArray(x.shares)&&x.shares.length?x.shares.filter(m=>MEM.includes(m)):MEM;
 function balances(){const paid={},owe={};MEM.forEach(m=>{paid[m]=0;owe[m]=0});
  for(const x of items){if(MEM.includes(x.payer))paid[x.payer]+=x.amt;const sh=sharesOf(x);if(!sh.length)continue;const part=x.amt/sh.length;sh.forEach(m=>owe[m]+=part)}
@@ -541,7 +542,7 @@ let toastT=null;
 function toast(msg,undo){const h=$('#toastHost');h.textContent='';const d=document.createElement('div');d.className='toast';const s=document.createElement('span');s.textContent=msg;d.append(s);
  if(undo){const b=document.createElement('button');b.textContent='復原';b.onclick=()=>{h.textContent='';undo()};d.append(b)}
  h.append(d);clearTimeout(toastT);toastT=setTimeout(()=>{h.textContent=''},4000)}
-items=LS.get('ledger',[]);settings=Object.assign({rate:0.211},LS.get('ledgerSet',{}));
+items=LS.get('ledger',[]).map(norm);settings=Object.assign({rate:0.211},LS.get('ledgerSet',{}));
 $('#rate').value=settings.rate;
 drawChips();renderLedger();syncNote('記帳資料存在這支手機的瀏覽器。');
 (async()=>{try{
@@ -559,7 +560,7 @@ drawChips();renderLedger();syncNote('記帳資料存在這支手機的瀏覽器�
    for(const x of local){if(!ids.has(x.id)){try{await col.doc(x.id).set(x)}catch(e){}}}
    LS.set('ledger',[]);}
   const merged=new Map(remote.map(r=>[r.id,r]));if(first)local.forEach(x=>{if(!merged.has(x.id))merged.set(x.id,x)});
-  items=[...merged.values()];renderLedger();syncNote('已同步到你的 Claude 帳號，只有你看得到；換手機登入同一帳號也能看到。')},
+  items=[...merged.values()].map(norm);renderLedger();syncNote('已同步到你的 Claude 帳號，只有你看得到；換手機登入同一帳號也能看到。')},
  e=>{clearTimeout(timer);col=null;syncNote('雲端同步暫停，記錄會先存在這支手機。')});
 }catch(e){}})();
 
