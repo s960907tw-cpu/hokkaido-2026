@@ -305,10 +305,10 @@ sight:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width
 tour:'<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="18" width="76" height="54" rx="10"/><path d="M12 48h76M30 72v12M70 72v12M30 60h.1M70 60h.1"/></svg>'};
 const CATN={fly:'航班・機場',stay:'住宿',food:'餐廳',shop:'逛街購物',move:'交通移動',sight:'景點',tour:'KKday 一日遊'};
 
-const WXSRC='日本氣象廳週間預報（12/6–12/7 發布）';
+const WXSRC='日本氣象廳預報（12/8–12/9 發布）';
 const DAYS=[
 {id:'1210',m:12,d:10,wd:'四',region:'札幌',title:'抵達新千歲・札幌夜遊',
- wx:{k:'cloud',txt:'陰',hi:-1,lo:-5,pop:40,loc:'札幌',sun:'日出約 06:55・日落約 16:00',live:'https://tenki.jp/forecast/1/2/1400/1100/'},
+ wx:{k:'cloud',txt:'陰，清晨前有雪',hi:0,lo:-4,pop:20,loc:'札幌',sun:'日出約 06:55・日落約 16:00',live:'https://tenki.jp/forecast/1/2/1400/1100/'},
  flight:{no:'IT260',from:'高雄 KHH',ft:'08:45',to:'新千歲 CTS',tt:'13:40',when:'before'},
  stops:[
  {t:'13:40–14:50',n:'新千歲機場 入境',c:'fly',img:'cts',chg:'依 IT260 13:40 落地調整（原表 12:55）',m:['步行'],how:'抵達後依「到着 Arrivals」→ 入境審查 → 手荷物受取 → 稅關；出關後找「JR線／鉄道」指標。',tip:'先準備好 Visit Japan Web 的 QR Code；出關時間視入境人潮。',q:'New Chitose Airport International Terminal',mode:null},
@@ -319,7 +319,7 @@ const DAYS=[
  {t:'20:45–21:30',n:'COCONO SUSUKINO・NIKKA 招牌',c:'shop',img:'susukino',m:['步行'],how:'由狸小路4丁目沿站前通往南至薄野十字路口；NIKKA 招牌在交叉口附近，COCONO 在南4条西4丁目。',tip:'拍 NIKKA 招牌；拍照後視食量決定是否吃消夜。',q:'COCONO SUSUKINO',mode:'walking'},
  {t:'21:30 後',sub:'彈性',n:'炭火焼鳥 新なるぽんず すすきの本店（選去）→ 回飯店',c:'food',m:['步行','計程車'],how:'由 COCONO 往西至南4条西5丁目，導航「焼鳥 すすきの本店」；用餐後 Uber 回 PINN-S1E6（南1条東6丁目1-18）。不吃消夜就直接回飯店。',tip:'還吃得下才去；不安排超市。現場候位，或先確認當日營業及最後點餐。',q:'炭火焼鳥 新なるぽんず すすきの本店',mode:'walking'}]},
 {id:'1211',m:12,d:11,wd:'五',region:'旭川・美瑛（KKday 一日遊）',title:'旭山動物園與美瑛雪景',
- wx:{k:'cloud',txt:'陰',hi:-3,lo:-12,pop:40,loc:'旭川',sun:'日出約 06:55・日落約 15:55',live:'https://tenki.jp/forecast/1/1/1200/1459/'},
+ wx:{k:'cloud',txt:'陰',hi:-3,lo:-11,pop:40,loc:'旭川',sun:'日出約 06:55・日落約 15:55',live:'https://tenki.jp/forecast/1/1/1200/1459/'},
  stops:[
  {t:'07:15–07:50',n:'JR 札幌站北口 集合',c:'tour',img:'sapporosta',chg:'依 KKday 行程：07:40 集合、07:50 發車',m:['計程車'],how:'07:15 從飯店叫車，出示「札幌駅北口」及 KKday 憑證集合圖；不要去南口。KKday 規定 07:40 集合、07:50 準時發車，過時不候，請提前 10 分鐘到。',tip:'確認 KKday 憑證上的方案與集合點（另一個集合點是大通地鐵站 31 號出口，07:30 集合）。',q:'札幌駅 北口',mode:'driving'},
  {t:'10:30–12:10',n:'旭山動物園',c:'sight',img:'asahiyama',m:['巴士'],how:'KKday 巴士直達；下車記住車牌、停車位置和集合時間。停留約 1 小時 40 分。',tip:'行程沒有預留午餐時間，在園內快餐店或便利商店自行解決；車內禁止飲食。企鵝散步一般 12 月中旬才開始，12/11 是否舉辦以園方當日公告為準。',q:'旭山動物園',mode:null},
@@ -333,7 +333,7 @@ const DAYS=[
  {t:'21:30–23:00',n:'大黑屋 札幌 1 號店',c:'food',m:['步行'],how:'從狸小路或薄野步行，導航「旭川成吉思汗 大黒屋 札幌一号店」；靠近豊水すすきの站 2 號出口。建議 21:20 抵達。',tip:'21:30 訂位時段；請確認訂位完成及取消規定。',q:'旭川成吉思汗 大黒屋 札幌一号店',mode:'walking'},
  {t:'23:00 後',sub:'彈性',n:'Parfaiteria PaL',c:'food',m:['步行','計程車'],how:'由大黑屋步行至 Parfaiteria PaL，導航店名與門牌；餐後回飯店可搭計程車。',tip:'晚餐後視最後點餐及排隊狀況決定；太晚直接回飯店。',q:'Parfaiteria PaL 札幌',mode:'walking'}]},
 {id:'1212',m:12,d:12,wd:'六',region:'札幌市區',title:'二條市場・北大・北海道神宮・薄野',
- wx:{k:'snow',txt:'陰時有雪',hi:0,lo:-5,pop:50,loc:'札幌',sun:'日出約 06:56・日落約 16:00',live:'https://tenki.jp/forecast/1/2/1400/1100/'},
+ wx:{k:'snow',txt:'陰，一時有雪',hi:1,lo:-3,pop:50,loc:'札幌',sun:'日出約 06:56・日落約 16:00',live:'https://tenki.jp/forecast/1/2/1400/1100/'},
  stops:[
  {t:'07:30–08:30',n:'二條市場 大磯',c:'food',img:'nijo',m:['步行'],how:'從飯店往南3条東2丁目的市場；按地圖步行。',tip:'吃本店早餐；其他分店 08:00 開門；排隊時間彈性。',q:'二条市場 大磯',mode:'walking'},
  {t:'08:30–10:15',n:'北海道大學',c:'sight',img:'hokudai',m:['計程車','步行'],how:'市場叫車至北海道大學正門；沿校內中央道路往北至北13条門。',tip:'從正門走到北13條門；時間含搭車。',q:'北海道大学 正門',mode:'driving'},
@@ -345,7 +345,7 @@ const DAYS=[
  {t:'20:00–21:30',n:'炉ばた焼 ウタリ',c:'food',m:['步行'],how:'依 17:00 詢問結果前往炉ばた焼 ウタリ；若可登記候位，依店家指定時間返回。',tip:'20:00 為目標，尚未訂位；17:00 先詢問 4 人座位，若無法安排就改備選餐廳。',q:'炉ばた焼 ウタリ 札幌',mode:'walking'},
  {t:'21:30–23:00',n:'nORBESA 摩天輪',c:'sight',img:'norbesa',m:['步行','計程車'],how:'往南3条西5丁目 nORBESA，搭館內電梯至 7F 摩天輪；回飯店需搭車。',tip:'駿河屋、遊樂、摩天輪視營業。',q:'ノルベサ 札幌',mode:'walking'}]},
 {id:'1213',m:12,d:13,wd:'日',region:'小樽',title:'朝里海岸・小樽運河・天狗山',
- wx:{k:'snow',txt:'陰時有雪',hi:2,lo:-5,pop:50,loc:'後志地方（以札幌氣溫參考）',sun:'日出約 06:57・日落約 16:00',live:'https://tenki.jp/forecast/1/2/1600/1203/'},
+ wx:{k:'snow',txt:'陰，一時有雪',hi:0,lo:-4,pop:50,loc:'小樽（以札幌氣溫參考）',sun:'日出約 06:57・日落約 16:00',live:'https://tenki.jp/forecast/1/2/1600/1203/'},
  stops:[
  {t:'07:45–08:20',n:'JR 札幌站',c:'move',img:'sapporosta',m:['計程車'],how:'便利商店簡單早餐後，從飯店搭 Uber／GO 至 JR 札幌駅；08:20 前進站，找函館本線小樽方面月台。',tip:'核對「普通 小樽行」有停朝里。',q:'JR札幌駅',mode:'driving'},
  {t:'08:41–09:17',n:'朝里站',c:'move',img:'asari',m:['JR'],tr:[['參考班次','08:41','09:17',1],['備案','09:16','09:51'],['備案','09:25','10:04']],how:'搭 JR 函館本線普通「小樽」行。先確認 12/13 當日時刻與有停朝里；面向行進方向坐右側。朝里刷卡出站。',tip:'參考班次，當日再核對。',q:'朝里駅',mode:'transit'},
@@ -364,7 +364,7 @@ const DAYS=[
  {t:'19:30–21:00',sub:'彈性',n:'麵屋 雪風 すすきの店',c:'food',m:['步行'],how:'すすきの站下車，往南7条西4丁目步行約 8 分鐘；依藍色路線導航。',tip:'現場排隊；週日 18:00–翌日 00:30，L.O. 00:00。濃厚味噌拉麵；排隊過久可換備選。',q:'麺屋 雪風 すすきの店',mode:'walking'},
  {t:'用餐後',n:'回 PINN-S1E6',c:'stay',m:['計程車'],how:'用餐後叫 Uber／GO 返回 PINN-S1E6，依路線導航。',tip:'整理行李。',q:HOTEL,mode:'driving'}]},
 {id:'1214',m:12,d:14,wd:'一',region:'新千歲機場・返台',title:'機場拉麵・伴手禮・回高雄',
- wx:{k:'unk',txt:'預報尚未發布',hi:null,lo:null,pop:null,loc:'千歲',sun:'出發前一天請再更新',live:'https://tenki.jp/forecast/1/2/1400/1100/'},
+ wx:{k:'snow',txt:'陰，一時有雪',hi:-2,lo:-5,pop:60,loc:'千歲（以札幌氣溫參考）',sun:'日出約 06:58・日落約 16:00',live:'https://tenki.jp/forecast/1/2/1400/1100/'},
  flight:{no:'IT261',from:'新千歲 CTS',ft:'13:55',to:'高雄 KHH',tt:'18:05',when:'after'},
  stops:[
  {t:'08:00–08:30',n:'JR 札幌站',c:'move',img:'sapporosta',m:['計程車'],how:'07:45 開始退房，08:00 叫車至 JR 札幌駅；08:15 到站看「新千歳空港」發車看板，確認月台；不要搭只到千歲或南千歲的車。',tip:'退房；先查 JR。',q:'JR札幌駅',mode:'driving'},
